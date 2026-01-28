@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  warp-browser:
+    build: .
+    container_name: warp-browser
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    environment:
+      - DISPLAY=${DISPLAY}
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - warp-data:/root/.local/share/warp
+    deploy:
+      resources:
+        limits:
+          cpus: '6'
+          memory: 9G
+    stdin_open: true
+    tty: true
+    network_mode: bridge
+
+volumes:
+  warp-data:
+    name: warp-browser-data
